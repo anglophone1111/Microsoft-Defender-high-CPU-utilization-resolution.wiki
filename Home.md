@@ -54,21 +54,21 @@ These commands are used with the built-in performance analyzer tool in Microsoft
 
 To collect performance data: This PowerShell cmdlet starts a performance recording session.
 
-PowerShell
+PowerShell:
+`New-MPPerformanceRecording -RecordTo <filename.etl> -duration <minutes>`
 
-New-MPPerformanceRecording -RecordTo <filename.etl> -duration <minutes>
-To analyze the collected data: This PowerShell cmdlet is used to generate a performance report from the collected data. It can be used with several switches to get specific information.
+To analyze the collected data: This PowerShell cmdlet is used to generate a performance report from the collected data. 
+It can be used with several switches to get specific information.
 
-PowerShell
+PowerShell:
+`Get-MPPerformanceReport -Path <filename.etl> -TopProcesses`
+`Get-MPPerformanceReport -Path <filename.etl> -TopScans`
+`Get-MPPerformanceReport -Path <filename.etl> -TopFilesPerProcess`
+`Get-MPPerformanceReport -Path <filename.etl> -TopPaths`
+`Get-MPPerformanceReport -Path <filename.etl> -Overview`
 
-Get-MPPerformanceReport -Path <filename.etl> -TopProcesses
-Get-MPPerformanceReport -Path <filename.etl> -TopScans
-Get-MPPerformanceReport -Path <filename.etl> -TopFilesPerProcess
-Get-MPPerformanceReport -Path <filename.etl> -TopPaths
-Get-MPPerformanceReport -Path <filename.etl> -Overview
 Command-line Tool Command
 This command is used to verify that path exclusions have been set correctly.
 
 To verify path exclusions:
-
-MPCMD run
+`MPCMD run`
